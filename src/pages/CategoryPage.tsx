@@ -35,6 +35,13 @@ export default function CategoryPage({ category }: CategoryPageProps) {
               La colección completa se publicará en esta página. Si quieres consultar disponibilidad
               o recibir el aviso de lanzamiento, escríbenos y te respondemos.
             </p>
+            <p>
+              También puedes llamarnos al{' '}
+              <a className="notice__phone" href={site.contactPhoneHref}>
+                {site.contactPhone}
+              </a>
+              .
+            </p>
             <a className="btn-ghost btn-ghost--sm" href={`mailto:${site.contactEmail}`}>
               Escribir a ZAYR-K
               <ArrowIcon />

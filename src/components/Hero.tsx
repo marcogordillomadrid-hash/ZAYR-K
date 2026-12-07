@@ -51,8 +51,8 @@ export default function Hero() {
           <img
             src={hero.image}
             alt={hero.imageAlt}
-            width={1400}
-            height={2100}
+            width={820}
+            height={1024}
             decoding="async"
           />
         </div>

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowIcon } from '../components/icons';
+import { site } from '../config/site';
 
 export default function About() {
   return (
@@ -51,6 +52,16 @@ export default function About() {
             </p>
           </li>
         </ul>
+
+        <section className="page__contact" aria-labelledby="contacto-title">
+          <p className="eyebrow" id="contacto-title">
+            Contacto
+          </p>
+          <div className="page__contact-links">
+            <a href={site.contactPhoneHref}>{site.contactPhone}</a>
+            <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+          </div>
+        </section>
 
         <Link to="/ropa" className="btn-ghost">
           Explorar colección

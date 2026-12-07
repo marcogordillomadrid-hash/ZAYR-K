@@ -21,13 +21,17 @@ export type Category = {
   imagePosition: string;
 };
 
+const contactPhone = '+34 613 64 27 36';
+
 export const site = {
   name: 'ZAYR-K',
   tagline: 'Built to stand out.',
   contactEmail: 'hola@zayr-k.com', // TODO: sustituir por el correo real de la marca.
+  contactPhone,
+  contactPhoneHref: 'tel:+34613642736',
   announcement: {
     left: 'Envíos a toda España · plazo y coste se calculan en el checkout',
-    right: 'Atención al cliente · lun–vie',
+    right: `Atención al cliente · ${contactPhone}`,
   },
 };
 
@@ -48,7 +52,7 @@ export const hero = {
   ctaPath: '/ropa',
   image: '/images/hero.jpg',
   imageAlt:
-    'Modelo con sudadera oversized negra de ZAYR-K, fotografía editorial con luz lateral',
+    'Modelo con sudadera negra ZAYR-K y el logotipo ZK en el pecho, fotografía editorial con luz lateral',
   caption: 'Sudadera oversized · negro',
   captionPath: '/ropa',
 };
@@ -62,8 +66,8 @@ export const categories: Category[] = [
     description: 'Estilo, calidad y actitud.',
     linkLabel: 'Ver colección',
     image: '/images/ropa.jpg',
-    imageAlt: 'Sudadera oversized negra de ZAYR-K sobre modelo',
-    imagePosition: '50% 28%',
+    imageAlt: 'Detalle del logotipo ZK en la sudadera negra de ZAYR-K',
+    imagePosition: '50% 45%',
   },
   {
     id: 'perfumes',
@@ -73,8 +77,8 @@ export const categories: Category[] = [
     description: 'Fragancias únicas.',
     linkLabel: 'Descubrir',
     image: '/images/perfumes.jpg',
-    imageAlt: 'Frasco de perfume sobre una superficie oscura',
-    imagePosition: '50% 55%',
+    imageAlt: 'Frasco y estuche de perfume 212 VIP Black sobre una superficie mojada',
+    imagePosition: '50% 50%',
   },
   {
     id: 'tecnologia',
@@ -84,7 +88,7 @@ export const categories: Category[] = [
     description: 'Innovación en tus manos.',
     linkLabel: 'Explorar',
     image: '/images/tecnologia.jpg',
-    imageAlt: 'Auriculares inalámbricos negros en un entorno oscuro',
+    imageAlt: 'Setup gaming ZAYR-K con monitor, teclado, ratón y auriculares negros',
     imagePosition: '50% 50%',
   },
   {
@@ -95,7 +99,7 @@ export const categories: Category[] = [
     description: 'Pasos hacia el futuro.',
     linkLabel: 'Ver modelos',
     image: '/images/zapatillas.jpg',
-    imageAlt: 'Zapatilla de perfil sobre fondo negro, fotografía de estudio',
+    imageAlt: 'Zapatilla negra de ZAYR-K apoyada sobre piedra, fotografía de estudio',
     imagePosition: '50% 50%',
   },
 ];

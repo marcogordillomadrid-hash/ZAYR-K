@@ -18,6 +18,9 @@ export default function SiteFooter() {
           <a className="footer__mail link-underline" href={`mailto:${site.contactEmail}`}>
             {site.contactEmail}
           </a>
+          <a className="footer__phone" href={site.contactPhoneHref}>
+            {site.contactPhone}
+          </a>
         </div>
 
         <nav className="footer__links" aria-label="Navegación del pie">
