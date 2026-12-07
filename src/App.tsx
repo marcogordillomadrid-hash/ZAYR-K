@@ -6,6 +6,7 @@ import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home';
 import CategoryPage from './pages/CategoryPage';
 import About from './pages/About';
+import Stock from './pages/Stock';
 import NotFound from './pages/NotFound';
 import { categories } from './config/site';
 
@@ -29,6 +30,7 @@ export default function App() {
               element={<CategoryPage category={category} />}
             />
           ))}
+          <Route path="/perfumes/stock" element={<Stock />} />
           <Route path="/sobre-nosotros" element={<About />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

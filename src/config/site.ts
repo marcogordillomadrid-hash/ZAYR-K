@@ -108,20 +108,44 @@ export const categories: Category[] = [
   },
 ];
 
+export type PerfumeStockItem = {
+  id: string;
+  name: string;
+  image: string;
+};
+
 /**
  * Fragancias con stock disponible ahora mismo.
- * Solo nombres: precio, tamaño y envío se confirman por WhatsApp.
+ * Precio, tamaño y envío se confirman por WhatsApp.
  */
-export const perfumeStock = [
-  'One Million',
-  'Jean Paul Gaultier Ultraman',
-  'Jean Paul Gaultier Le Male Elixir',
-  'Invictus Victory Elixir',
-  'One Million Gold Mujer',
-  'Good Girl New York',
-  'Fame Rabanne',
-  'Phantom Rabanne',
+export const perfumeStock: PerfumeStockItem[] = [
+  { id: 'one-million', name: 'One Million', image: '/images/perfumes/one-million.jpg' },
+  {
+    id: 'jg-ultraman',
+    name: 'Jean Paul Gaultier Ultraman',
+    image: '/images/perfumes/jg-ultraman.jpg',
+  },
+  {
+    id: 'le-male-elixir',
+    name: 'Jean Paul Gaultier Le Male Elixir',
+    image: '/images/perfumes/le-male-elixir.jpg',
+  },
+  {
+    id: 'invictus-victory',
+    name: 'Invictus Victory Elixir',
+    image: '/images/perfumes/invictus-victory.jpg',
+  },
+  {
+    id: 'one-million-gold',
+    name: 'One Million Gold Mujer',
+    image: '/images/perfumes/one-million-gold.jpg',
+  },
+  { id: 'good-girl', name: 'Good Girl New York', image: '/images/perfumes/good-girl.jpg' },
+  { id: 'fame', name: 'Fame Rabanne', image: '/images/perfumes/fame.jpg' },
+  { id: 'phantom', name: 'Phantom Rabanne', image: '/images/perfumes/phantom.jpg' },
 ];
+
+export const stockPath = '/perfumes/stock';
 
 export const services = [
   {

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { categories, perfumeStock, site, whatsappLink, type Category } from '../config/site';
+import { categories, perfumeStock, site, stockPath, type Category } from '../config/site';
 import { ArrowIcon } from '../components/icons';
 
 type CategoryPageProps = {
@@ -45,15 +45,22 @@ export default function CategoryPage({ category }: CategoryPageProps) {
               </a>
               .
             </p>
-            <a
-              className="btn-ghost btn-ghost--sm"
-              href={site.contactWhatsApp}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Escribir a ZAYR-K
-              <ArrowIcon />
-            </a>
+            {category.id === 'perfumes' ? (
+              <Link className="btn-ghost btn-ghost--sm" to={stockPath}>
+                Ver stock disponible
+                <ArrowIcon />
+              </Link>
+            ) : (
+              <a
+                className="btn-ghost btn-ghost--sm"
+                href={site.contactWhatsApp}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Escribir a ZAYR-K
+                <ArrowIcon />
+              </a>
+            )}
           </div>
 
           <nav className="category__nav" aria-label="Navegación de colecciones">
@@ -69,23 +76,22 @@ export default function CategoryPage({ category }: CategoryPageProps) {
             <h2 className="eyebrow" id="stock-title">
               Fragancias con stock
             </h2>
-            <span className="eyebrow">{perfumeStock.length} disponibles</span>
+            <Link className="stock__all" to={stockPath}>
+              Ver con fotos →
+            </Link>
           </div>
 
           <ul className="stock__list">
             {perfumeStock.map((perfume, index) => (
-              <li key={perfume}>
-                <span className="stock__index">{String(index + 1).padStart(2, '0')}</span>
-                <span className="stock__name">{perfume}</span>
-                <a
-                  className="stock__cta"
-                  href={whatsappLink(`Hola ZAYR-K, me interesa ${perfume}.`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Consultar
-                  <ArrowIcon />
-                </a>
+              <li key={perfume.id}>
+                <Link className="stock__row" to={stockPath}>
+                  <span className="stock__index">{String(index + 1).padStart(2, '0')}</span>
+                  <span className="stock__name">{perfume.name}</span>
+                  <span className="stock__cta">
+                    Ver
+                    <ArrowIcon />
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>
