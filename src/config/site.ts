@@ -29,6 +29,9 @@ export const site = {
   contactEmail: 'hola@zayr-k.com', // TODO: sustituir por el correo real de la marca.
   contactPhone,
   contactPhoneHref: 'tel:+34613642736',
+  contactWhatsApp: `https://wa.me/34613642736?text=${encodeURIComponent(
+    'Hola ZAYR-K, quiero más información.',
+  )}`,
   announcement: {
     left: 'Envíos a toda España · plazo y coste se calculan en el checkout',
     right: `Atención al cliente · ${contactPhone}`,

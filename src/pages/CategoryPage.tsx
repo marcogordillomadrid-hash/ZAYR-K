@@ -42,7 +42,12 @@ export default function CategoryPage({ category }: CategoryPageProps) {
               </a>
               .
             </p>
-            <a className="btn-ghost btn-ghost--sm" href={`mailto:${site.contactEmail}`}>
+            <a
+              className="btn-ghost btn-ghost--sm"
+              href={site.contactWhatsApp}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Escribir a ZAYR-K
               <ArrowIcon />
             </a>
