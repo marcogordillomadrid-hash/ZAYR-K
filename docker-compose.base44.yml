@@ -1,0 +1,47 @@
+# Base44 development environment for ZAYR-K.
+#
+# Runs the Vite dev server from the cloned source (bind mount) so every edit is
+# reflected live. Dependencies live in a named volume and are installed from the
+# committed lockfile at startup.
+#
+#   docker compose -f docker-compose.base44.yml up -d
+#
+# Preview: http://localhost:3000
+services:
+  web:
+    image: node:22-bookworm-slim
+    working_dir: /workspace
+    command:
+      - sh
+      - -ec
+      - |
+        if [ -f package-lock.json ]; then
+          npm ci --no-audit --no-fund
+        else
+          npm install --no-audit --no-fund
+        fi
+        exec npm run dev -- --host 0.0.0.0 --port 3000
+    ports:
+      - "3000:3000"
+    environment:
+      # Forwarded as-is: the app only widens host/origin checks when this is "1".
+      - BASE44_PREVIEW_MODE
+      - BASE44_PUBLIC_HOST_SUFFIX
+      - BASE44_SANDBOX_HOST_DOMAIN
+      - __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS
+      - CHOKIDAR_USEPOLLING=true
+    volumes:
+      - "${BASE44_PROJECT_ROOT}:/workspace"
+      - "zayrk_node_modules:/workspace/node_modules"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'node -e "fetch(''http://127.0.0.1:3000/'').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"'
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 90s
+    restart: on-failure
+
+volumes:
+  zayrk_node_modules:
