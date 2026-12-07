@@ -23,15 +23,16 @@ export type Category = {
 
 const contactPhone = '+34 613 64 27 36';
 
+export const whatsappLink = (message: string) =>
+  `https://wa.me/34613642736?text=${encodeURIComponent(message)}`;
+
 export const site = {
   name: 'ZAYR-K',
   tagline: 'Built to stand out.',
   contactEmail: 'hola@zayr-k.com', // TODO: sustituir por el correo real de la marca.
   contactPhone,
   contactPhoneHref: 'tel:+34613642736',
-  contactWhatsApp: `https://wa.me/34613642736?text=${encodeURIComponent(
-    'Hola ZAYR-K, quiero más información.',
-  )}`,
+  contactWhatsApp: whatsappLink('Hola ZAYR-K, quiero más información.'),
   announcement: {
     left: 'Envíos a toda España · plazo y coste se calculan en el checkout',
     right: `Atención al cliente · ${contactPhone}`,
@@ -105,6 +106,21 @@ export const categories: Category[] = [
     imageAlt: 'Zapatilla negra de ZAYR-K apoyada sobre piedra, fotografía de estudio',
     imagePosition: '50% 50%',
   },
+];
+
+/**
+ * Fragancias con stock disponible ahora mismo.
+ * Solo nombres: precio, tamaño y envío se confirman por WhatsApp.
+ */
+export const perfumeStock = [
+  'One Million',
+  'Jean Paul Gaultier Ultraman',
+  'Jean Paul Gaultier Le Male Elixir',
+  'Invictus Victory Elixir',
+  'One Million Gold Mujer',
+  'Good Girl New York',
+  'Fame Rabanne',
+  'Phantom Rabanne',
 ];
 
 export const services = [

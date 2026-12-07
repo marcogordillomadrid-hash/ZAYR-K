@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { categories, site, type Category } from '../config/site';
+import { categories, perfumeStock, site, whatsappLink, type Category } from '../config/site';
 import { ArrowIcon } from '../components/icons';
 
 type CategoryPageProps = {
@@ -30,10 +30,13 @@ export default function CategoryPage({ category }: CategoryPageProps) {
           <p className="category__desc">{category.description}</p>
 
           <div className="notice">
-            <p className="eyebrow">Catálogo en preparación</p>
+            <p className="eyebrow">
+              {category.id === 'perfumes' ? 'Stock disponible' : 'Catálogo en preparación'}
+            </p>
             <p>
-              La colección completa se publicará en esta página. Si quieres consultar disponibilidad
-              o recibir el aviso de lanzamiento, escríbenos y te respondemos.
+              {category.id === 'perfumes'
+                ? 'Estas son las fragancias que tenemos ahora mismo. Escríbenos y te confirmamos precio, tamaño y envío.'
+                : 'La colección completa se publicará en esta página. Si quieres consultar disponibilidad o recibir el aviso de lanzamiento, escríbenos y te respondemos.'}
             </p>
             <p>
               También puedes llamarnos al{' '}
@@ -59,6 +62,35 @@ export default function CategoryPage({ category }: CategoryPageProps) {
           </nav>
         </div>
       </div>
+
+      {category.id === 'perfumes' && (
+        <section className="stock" aria-labelledby="stock-title">
+          <div className="stock__head">
+            <h2 className="eyebrow" id="stock-title">
+              Fragancias con stock
+            </h2>
+            <span className="eyebrow">{perfumeStock.length} disponibles</span>
+          </div>
+
+          <ul className="stock__list">
+            {perfumeStock.map((perfume, index) => (
+              <li key={perfume}>
+                <span className="stock__index">{String(index + 1).padStart(2, '0')}</span>
+                <span className="stock__name">{perfume}</span>
+                <a
+                  className="stock__cta"
+                  href={whatsappLink(`Hola ZAYR-K, me interesa ${perfume}.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Consultar
+                  <ArrowIcon />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </article>
   );
 }

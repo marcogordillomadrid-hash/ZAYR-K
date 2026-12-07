@@ -1156,6 +1156,78 @@ button {
   color: var(--white);
 }
 
+.stock {
+  border-top: 1px solid var(--line);
+}
+
+.stock__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(26px, 3.4vw, 40px) var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+
+.stock__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.stock__list li {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: clamp(18px, 2.2vw, 26px) var(--gutter);
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.4s var(--ease);
+}
+
+.stock__list li:hover {
+  background: var(--carbon);
+}
+
+.stock__index {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.stock__name {
+  font-size: clamp(17px, 1.9vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.stock__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+  transition: color 0.3s var(--ease);
+}
+
+.stock__cta svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.4s var(--ease);
+}
+
+.stock__cta:hover {
+  color: var(--white);
+}
+
+.stock__cta:hover svg {
+  transform: translateX(5px);
+}
+
 @media (min-width: 900px) {
   .category__grid {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
